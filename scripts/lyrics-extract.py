@@ -1,7 +1,8 @@
 """Extract timestamped lyrics from a vocals track."""
 
-from faster_whisper import WhisperModel
+import sys
 
+from faster_whisper import WhisperModel
 from lyrics_extract_audio import split_audio_on_silence
 from lyrics_extract_config import (
     BOUNDARY_PADDING,
@@ -21,7 +22,9 @@ from lyrics_extract_transcription import deduplicate_words, transcribe_chunks
 
 
 def main():
-    model = WhisperModel(MODEL_SIZE, device="cuda", compute_type="float16")
+    model_path = sys.argv[1] if sys.argv[1] != "" else MODEL_SIZE
+    model = WhisperModel(model_path, device="cuda", compute_type="float16")
+    
     chunks = split_audio_on_silence(
         VOICE_FILE,
         CHUNKS_DIR,

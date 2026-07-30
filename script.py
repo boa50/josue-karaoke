@@ -1,25 +1,35 @@
+import os
 import subprocess
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+AUDIO_SPLIT_ENV_PATH = os.getenv("AUDIO_SPLIT_ENV_PATH")
+WHISPER_ENV_PATH = os.getenv("WHISPER_ENV_PATH")
+LOCAL_WHISPER_MODEL_PATH = os.getenv("LOCAL_WHISPER_MODEL_PATH")
 
 print()
 print('### PREPROCESSING INPUT ###')
 subprocess.run([
     "python",
     "./scripts/input-preprocessing.py"
-])
+], check=False)
 
 print()
 print('### SPLITTING MUSIC ###')
 subprocess.run([
-    "/home/boa50/.pyenv/versions/3.11.11/envs/audio-split-env/bin/python",
+    f"{AUDIO_SPLIT_ENV_PATH}/bin/python",
     "./scripts/audio-split.py"
-])
+], check=False)
 
 print()
 print('### EXTRACTING LYRICS ###')
 subprocess.run([
-    "/home/boa50/.pyenv/versions/3.11.11/envs/whisper-env/bin/python",
-    "./scripts/lyrics-extract.py"
-])
+    f"{WHISPER_ENV_PATH}/bin/python",
+    "./scripts/lyrics-extract.py",
+    str(LOCAL_WHISPER_MODEL_PATH)
+], check=False)
 
 print()
 print('### CREATING VIDEO ###')
@@ -35,4 +45,4 @@ subprocess.run([
     "-c:v", "libx264",
     "-c:a", "aac",
     "./output/final.mp4"
-])
+], check=False)

@@ -2,6 +2,7 @@
 temp
 models
 __pycache__
+.env
 
 *.mp4
 *.mp3
